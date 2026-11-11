@@ -200,7 +200,11 @@
       "demo": null
     },
     "gambar": [
-      "https://api-mfikria.vercel.app/public/assets/project/Developer.jpg"
+      "https://api-mfikria.vercel.app/public/assets/project/GK1.png",
+      "https://api-mfikria.vercel.app/public/assets/project/GK2.png",
+      "https://api-mfikria.vercel.app/public/assets/project/GK3.png",
+      "https://api-mfikria.vercel.app/public/assets/project/GK4.png",
+      "https://api-mfikria.vercel.app/public/assets/project/GK5.png"
     ]
   }
 ]
