@@ -206,5 +206,27 @@
       "https://api-mfikria.vercel.app/public/assets/project/GK4.png",
       "https://api-mfikria.vercel.app/public/assets/project/GK5.png"
     ]
+  },
+  {
+    "id": "11",
+    "slug": "Todo List Apps",
+    "title": "Todo List Apps (Next.js + TypeScript + Tailwind + Google FireBase)",
+    "kategori": "Web App",
+    "deskripsi": "Ini adalah halaman depan TodoFlow, aplikasi daftar tugas untuk pribadi maupun tim. Tagline-nya “Semua tugas, di satu tempat yang tenang.",
+    "teknologi": [
+      "React/Next 16",
+      "TypeScript"
+    ],
+    "tautan": {
+      "github": "https://github.com/dodokjr/Todo-List",
+      "demo": "https://todolistapss.vercel.app/"
+    },
+    "gambar": [
+      "https://api-mfikria.vercel.app/public/assets/project/TodoList (1).png",
+      "https://api-mfikria.vercel.app/public/assets/project/TodoList (2).png",
+      "https://api-mfikria.vercel.app/public/assets/project/TodoList (3).png",
+      "https://api-mfikria.vercel.app/public/assets/project/TodoList (4).png",
+      "https://api-mfikria.vercel.app/public/assets/project/TodoList (5).png"
+    ]
   }
 ]
