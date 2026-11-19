@@ -41,9 +41,29 @@ const paging = (q) => {
 const oneOf = (value, allowed) => (allowed.includes(value) ? value : undefined);
 
 // ---------------------------------------------------------------------------
-// Kirim request ke GitHub lalu teruskan hasilnya
+// Penyaring respons: hanya field yang dibutuhkan yang dikirim ke klien
 // ---------------------------------------------------------------------------
-async function forward(res, path, params) {
+const USER_FIELDS = [
+    'avatar_url',
+    'bio',
+    'blog',
+    'company',
+    'name',
+    'login',
+    'location',
+    'followers',
+    'following'
+];
+
+// Field yang kosong di GitHub dikembalikan sebagai null agar bentuk respons selalu konsisten
+const pickUser = (data) =>
+    Object.fromEntries(USER_FIELDS.map((key) => [key, data[key] ?? null]));
+
+// ---------------------------------------------------------------------------
+// Kirim request ke GitHub lalu teruskan hasilnya
+// transform (opsional): fungsi untuk menyaring/mengubah data sebelum dikirim ke klien
+// ---------------------------------------------------------------------------
+async function forward(res, path, params, transform) {
     try {
         const r = await client.get(path, { headers: buildHeaders(), params });
 
@@ -52,7 +72,9 @@ async function forward(res, path, params) {
             if (r.headers[h]) res.set(h, r.headers[h]);
         });
 
-        if (r.status >= 200 && r.status < 300) return res.status(200).json(r.data);
+        if (r.status >= 200 && r.status < 300) {
+            return res.status(200).json(transform ? transform(r.data) : r.data);
+        }
 
         const ghMessage = (r.data && r.data.message) || 'Permintaan ke GitHub gagal';
 
@@ -133,11 +155,11 @@ exports.searchUsers = (req, res) => {
     });
 };
 
-// GET /:user  -> profil user mana pun
+// GET /:user  -> profil user (hanya: avatar_url, bio, blog, company, name, login, location, followers, following)
 exports.getUser = (req, res) => {
     const { user } = req.params;
     if (!validate(res, { user })) return;
-    forward(res, `/users/${encodeURIComponent(user)}`);
+    forward(res, `/users/${encodeURIComponent(user)}`, undefined, pickUser);
 };
 
 // GET /:user/repos
