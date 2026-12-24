@@ -10,6 +10,7 @@ const mediaSosial = require("./data/Media_sosial.json");
 const links = require("./data/Links.json");
 const instagram = require("./data/Instagram.json");
 const blog = require("./data/Blog.json");
+const en = require("./data/En.json");
 
 const router = express.Router();
 
@@ -183,12 +184,15 @@ router.get("/", (req, res) =>
 
 router.get("/home", (req, res) =>
 {
+    // ?lang=en menimpa teks dengan terjemahan; yang belum ada tetap bahasa Indonesia.
+    const tr = req.query.lang === "en" ? en : { profile: {}, projects: {}, blog: {} };
     res.status(200).json({
         status: res.statusCode,
         data: {
             ...profile,
-            project: projects,
-            blog: blogPosts.map(toHomeBlog),
+            ...tr.profile,
+            project: projects.map((p) => ({ ...p, ...tr.projects[p.id] })),
+            blog: blogPosts.map((p) => toHomeBlog({ ...p, ...tr.blog[p.id] })),
             daily_dev: "daily_dev",
             media_sosial: mediaSosial,
         },

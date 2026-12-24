@@ -1,0 +1,53 @@
+{
+  "profile": {
+    "about": "I love programming languages. The ones I enjoy are",
+    "code": "HTML, JavaScript, CSS, Python, C++, Java, TypeScript.",
+    "about_and": "and I also enjoy",
+    "skill": "photo and video editing, Excel, MS Word, PowerPoint, and working with computers"
+  },
+  "projects": {
+    "1": {
+      "deskripsi": "A simple online store for a vape shop, built with plain HTML, CSS and JavaScript, no framework."
+    },
+    "2": {
+      "deskripsi": "An anime list app with a React frontend and an Express backend that pulls data from the Jikan API."
+    },
+    "3": {
+      "deskripsi": "A personal Express.js API deployed on Vercel that serves project images for this portfolio."
+    },
+    "4": {
+      "deskripsi": "An S3 company profile website with a Vite + React TypeScript frontend and an Express.js backend."
+    },
+    "5": {
+      "deskripsi": "A mobile app showing weather and time in cities around the world, built with React Native and Express.js."
+    },
+    "6": {
+      "deskripsi": "A personal portfolio website showing projects and skills."
+    },
+    "7": {
+      "deskripsi": "One API for many AI providers. When a key or provider runs out of quota, the gateway switches to the next one. Text only, with a core built on the Go standard library."
+    },
+    "8": {
+      "deskripsi": "Bird Apps is a social and entertainment app for a chaotic, conflict-filled world."
+    },
+    "9": {
+      "deskripsi": "An admin dashboard (Next.js 15, TypeScript, Tailwind CSS 4) for monitoring mfikriaApp server status and Vercel/Netlify projects."
+    },
+    "10": {
+      "deskripsi": "App-Kasir is a full-stack web point-of-sale app using Google Sheets as its database, with multiple roles and branches for small and medium shops."
+    },
+    "11": {
+      "deskripsi": "The landing page of TodoFlow, a to-do app for individuals and teams."
+    }
+  },
+  "blog": {
+    "4": {
+      "title": "FIFA 22 Price",
+      "excerpt": "Although it launches on 1 October, fans can already pre-order FIFA 22...."
+    },
+    "5": {
+      "title": "When Code Meets the Market: IT Behind the World of Finance",
+      "excerpt": "Picture a room full of people shouting and waving slips of paper. That is how stock markets used to work...."
+    }
+  }
+}
